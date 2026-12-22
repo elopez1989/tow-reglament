@@ -1,4 +1,4 @@
-// Genera web/datos.json y web/glosario.json a partir de Old World Builder (CC BY 4.0) + datos/*.tsv|json
+// Genera docs/datos.json y docs/glosario.json a partir de Old World Builder (CC BY 4.0) + datos/*.tsv|json
 // Uso: node build.mjs [ruta-al-repo-old-world-builder]
 import {buildSync} from 'esbuild'; import fs from 'fs'; import path from 'path';
 const O=path.resolve(process.argv[2]||'../src/owb'), R=O+'/public/games/the-old-world/', J=f=>JSON.parse(fs.readFileSync(f));
@@ -26,7 +26,7 @@ const spells=Object.entries(lores).filter(([l])=>!/renegade/.test(l)).map(([l,s]
 const MI=J(R+'magic-items.json'), items=[];
 for(const c in MI)for(const i of MI[c]){const r=getRuleData(i.name_en,c)||{};items.push([clean(i.name_en),i.points||0,i.type,c,/\*/.test(i.name_en)?1:0,r.page||'',link(r),/renegade\}/.test(i.name_en)?1:0])}
 const out={fecha:new Date().toISOString().slice(0,10),armies:armies.map(a=>({id:a.id,n:clean(a.name_en),comps:a.armyComposition,items:a.items})),reglas:sec['special-rules'].sort(),armas:sec['weapons-of-war'].sort(),spells,items,units};
-fs.writeFileSync('web/datos.json',JSON.stringify([out]).replace(/\},\{"a":/g,'},\n{"a":')); fs.writeFileSync('web/glosario.json',JSON.stringify([G]));
+fs.writeFileSync('docs/datos.json',JSON.stringify([out]).replace(/\},\{"a":/g,'},\n{"a":')); fs.writeFileSync('docs/glosario.json',JSON.stringify([G]));
 // cobertura
 const nu=new Set(units.filter(u=>!u.nm).map(u=>u.n)), sg=n=>[n,n.replace(/s$/,''),n.replace(/ies$/,'y'),n.replace(/es$/,''),n.replace(/men$/,'man')];
 const falta=[...nu].filter(n=>!sg(n.toLowerCase()).some(x=>G[x]));

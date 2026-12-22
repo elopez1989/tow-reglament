@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Códex del club TOW</title>
-<meta name="claude:search" content="Buscador de Warhammer: The Old World en castellano y valenciano: ejércitos, perfiles, puntos, opciones, reglas, armas, hechizos y objetos mágicos, con una chuleta de mesa. Se busca en cualquiera de los tres idiomas y cada ficha enlaza al texto original. Cabecera carmesí con estandartes. También: índice de reglas, codex, wiki TOW.">
+<title>Códex de la caseta</title>
+<meta name="claude:search" content="Buscador de Warhammer: The Old World en castellano y valenciano: ejércitos, perfiles, puntos, opciones, reglas, armas, hechizos y objetos mágicos, con preguntas frecuentes por regla y una chuleta de mesa. Se busca en cualquiera de los tres idiomas y cada ficha enlaza al texto original. Cabecera carmesí con estandartes. También: índice de reglas, codex, wiki TOW.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ h1{font-size:clamp(32px,5.5vw,50px)}h1 a{color:#fff;text-decoration:none}
 nav{background:light-dark(#24161a,#0f090a)}nav .w{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;color:#fff;text-decoration:none;padding:11px 14px;min-height:46px;border-bottom:4px solid transparent}nav a[aria-current]{border-color:var(--gold);font-weight:700}
 </style>
-<header><div class="w"><div class="top"><h1><a href="#inicio" id="ti">Códex del club</a></h1>
+<header><div class="w"><div class="top"><h1><a href="#inicio" id="ti">Códex de la caseta</a></h1>
 <div class="lang" role="group" aria-label="Idioma / Idioma"><button id="l-es" type="button">Castellano</button><button id="l-va" type="button">Valencià</button></div></div>
 <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar"></div>
 <svg id="host" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></header>
@@ -44,9 +44,10 @@ main{padding-block:28px 56px;min-height:60vh}
 .flt{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}select{min-height:44px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);padding:0 10px;max-width:100%;font-size:16px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:start}thead th{background:var(--red);color:#fff}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 40px;margin-top:24px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.btn{background:var(--pan);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px;cursor:pointer;text-align:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.chips a,.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 12px;cursor:pointer;text-align:start}
 ul{padding-inline-start:20px;margin:6px 0}.tag{background:var(--gold);color:#24161a;border-radius:4px;padding:1px 8px;font-size:15px;font-weight:700}
-dialog{border:0;border-radius:8px;max-width:560px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);padding:24px}dialog::backdrop{background:#1b1214b0}
+dialog>.chips{margin-top:20px}.fh{margin:28px 0 4px;font-size:22px}.qa{border-top:1px solid var(--line);padding:14px 0;max-width:72ch}.qa p{margin:4px 0 8px}
+dialog{border:0;border-radius:8px;max-width:640px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);padding:24px}dialog::backdrop{background:#1b1214b0}
 .h2{background:#cfe8c9;color:#1c3a18}.h3{background:#e6efbd;color:#36390f}.h4{background:#fbe6a4;color:#453200}.h5{background:#f7c59c;color:#4d2200}.h6{background:#ee9f97;color:#4b0d09}
 .grid td,.grid th{padding:6px 4px;min-width:30px}
 footer{background:var(--pan);padding-block:24px}footer p{font-size:15px}
@@ -58,8 +59,9 @@ footer{background:var(--pan);padding-block:24px}footer p{font-size:15px}
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,"'");
 const T={
-ti:['Códex del club','Còdex del club'],ph:['Busca una unidad, regla, hechizo u objeto','Busca una unitat, regla, encanteri o objecte'],
-nav:[['inicio',['Ejércitos','Exèrcits']],['mesa',['Chuleta de mesa','Xuleta de taula']],['reglas',['Reglas','Regles']],['armas',['Armas','Armes']],['hechizos',['Hechizos','Encanteris']],['objetos',['Objetos mágicos','Objectes màgics']]],
+ti:['Códex de la caseta','Còdex de la caseta'],ph:['Busca una unidad, regla, hechizo u objeto','Busca una unitat, regla, encanteri o objecte'],
+nav:[['inicio',['Ejércitos','Exèrcits']],['mesa',['Chuleta de mesa','Xuleta de taula']],['reglas',['Reglas','Regles']],['armas',['Armas','Armes']],['hechizos',['Hechizos','Encanteris']],['objetos',['Objetos mágicos','Objectes màgics']],['faq',['Preguntas','Preguntes']]],
+faq:['Preguntas frecuentes','Preguntes freqüents'],par:['Resumen parcial: consulta la regla completa en el original.','Resum parcial: consulta la regla completa en l\'original.'],nofaq:['Sin preguntas recogidas para esta entrada.','Sense preguntes arreplegades per a esta entrada.'],ficha:['Abrir la ficha','Obrir la fitxa'],fuente:['Resumen propio de las FAQ oficiales, versión 1.5.2 (28 de enero de 2026).','Resum propi de les FAQ oficials, versió 1.5.2 (28 de gener de 2026).'],mov:['Movimiento y cargas','Moviment i càrregues'],dis:['Disparo','Tret'],form:['Formaciones','Formacions'],per:['Personajes','Personatges'],pdf:['Ver el PDF oficial (inglés)','Vore el PDF oficial (anglés)'],
 elige:['Elige tu ejército','Tria el teu exèrcit'],uds:['unidades','unitats'],todas:['Todas las composiciones','Totes les composicions'],
 characters:['Personajes','Personatges'],core:['Básicas','Bàsiques'],special:['Especiales','Especials'],rare:['Singulares','Singulars'],mercenaries:['Mercenarios','Mercenaris'],allies:['Aliados','Aliats'],
 pm:['pts/mini','pts/mini'],pt:['pts','pts'],desde:['Tamaño mínimo','Grandària mínima'],max:['máximo','màxim'],perfil:['Perfil','Perfil'],sin:['Perfil no disponible en los datos.','Perfil no disponible en les dades.'],
@@ -71,7 +73,7 @@ err:['No se han podido cargar los datos. Recarga la página.','No s\'han pogut c
 const TT={RI:['Infantería regular','Infanteria regular'],HI:['Infantería pesada','Infanteria pesant'],MI:['Infantería monstruosa','Infanteria monstruosa'],Sw:['Enjambre','Eixam'],LCa:['Caballería ligera','Cavalleria lleugera'],HCa:['Caballería pesada','Cavalleria pesant'],MCa:['Caballería monstruosa','Cavalleria monstruosa'],WB:['Bestias de guerra','Bèsties de guerra'],LCh:['Carro ligero','Carro lleuger'],HCh:['Carro pesado','Carro pesant'],MCr:['Criatura monstruosa','Criatura monstruosa'],Be:['Behemot','Behemot'],WM:['Máquina de guerra','Màquina de guerra'],NChar:['Personaje con nombre','Personatge amb nom']};
 const IT={weapon:['Armas mágicas','Armes màgiques'],armor:['Armaduras mágicas','Armadures màgiques'],talisman:['Talismanes','Talismans'],banner:['Estandartes','Estendards'],'arcane-item':['Objetos arcanos','Objectes arcans'],'enchanted-item':['Objetos hechizados','Objectes encantats'],'weapon-runes':['Runas de arma','Runes d\'arma'],'ranged-weapon-runes':['Runas de arma a distancia','Runes d\'arma a distància'],'armor-runes':['Runas de armadura','Runes d\'armadura'],'talismanic-runes':['Runas talismán','Runes talismà'],'banner-runes':['Runas de estandarte','Runes d\'estendard'],'engineering-runes':['Runas de ingeniería','Runes d\'enginyeria'],'vampiric-power':['Poderes vampíricos','Poders vampírics'],'knightly-virtue':['Virtudes caballerescas','Virtuts cavalleresques'],'elven-honour':['Honores élficos','Honors èlfics'],'forbidden-poison':['Venenos prohibidos','Verins prohibits'],'gift-of-khaine':['Dones de Khaine','Dons de Khaine'],'gift-of-chaos':['Dones del Caos','Dons del Caos'],'chaos-mutation':['Mutaciones del Caos','Mutacions del Caos'],'chaotic-trait':['Rasgos caóticos','Trets caòtics'],'forest-spite':['Espíritus del bosque','Esperits del bosc'],'incantation-scroll':['Rollos de conjuros','Rotllos de conjurs'],'big-name':['Grandes nombres','Grans noms'],'discipline-old-ones':['Disciplinas de los Ancestrales','Disciplines dels Ancestrals'],kindred:['Linajes','Llinatges'],'runic-tattoos':['Tatuajes rúnicos','Tatuatges rúnics']};
 const ST=[['M','HA','HP','F','R','H','I','A','L'],['M','HA','HP','F','R','Fe','I','A','L']];
-let D,G,RS,L=0,shown=80,cur=[];
+let D,G,RS,FQ=[],L=0,shown=80,cur=[];
 try{L=localStorage.tow_lang==='va'?1:0}catch{}
 const t=k=>T[k][L];
 const look=n=>{const k=n.toLowerCase().replace(/^\d+x /,'').trim();for(const x of[k,k.replace(/s$/,''),k.replace(/ies$/,'y'),k.replace(/es$/,''),k.replace(/ves$/,'f'),k.replace(/s,? /,' '),k+'s',k.replace(/^lore of the /,'')])if(Object.hasOwn(G,x))return G[x]};
@@ -83,8 +85,14 @@ const slug=s=>N(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const lore=l=>tr(l.replace(/-/g,' ')).replace(/^./,c=>c.toUpperCase()),pretty=s=>s.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
 const src=(u,p)=>(u?`<a href="${E(u.startsWith('http')?u:'https://tow.whfb.app/'+u)}" target="_blank" rel="noopener">${t('orig')}</a>`:t('norig'))+(p?` <small>${E(p)}</small>`:'');
 const uRow=u=>`<a class="row" href="#${u.id}"><span><b>${nom(u.n)}</b>${u.r?'<small>Renegade</small>':''}</span><span class="pt">${u.p} ${u.min>1||u.max>1?t('pm'):t('pt')}</span></a>`;
-const eRow=(n,r='',p='')=>`<button type="button" class="row" data-e="${E(n)}"><span><b>${nom(n)}</b></span><span class="pt">${E(r)}</span>${p?`<p>${E(p)}</p>`:''}</button>`;
+const eRow=(n,r='',p='')=>`<button type="button" class="row" data-e="${E(n)}"><span><b>${nom(n)}</b>${faqs(n).length?`<small>${faqs(n).length} FAQ</small>`:''}</span><span class="pt">${E(r)}</span>${p?`<p>${E(p)}</p>`:''}</button>`;
 let ENT={};
+const PDF='https://assets.warhammer-community.com/eng_28-01_warhammer_the_old_world_faq_and_errata_rulebook-cypy1xqrht-t4jzdire13.pdf';
+const key=s=>s.replace(/\s*\(.*\)/,'').toLowerCase().trim();
+const faqs=n=>{const k=key(n);return FQ.filter(f=>f.r.some(x=>x===k||x+'s'===k))};
+const qa=(f,sk)=>{const [q,a]=f[L?'va':'es'],o=f.r.filter(x=>x!==sk);return `<div class="qa"><b>${E(q)}</b><p>${E(a)}</p>${o.length?`<div class="chips">${o.map(x=>`<a href="#regla-${slug(x)}">${E(tr(ENT[N(x)]?.n||x))}</a>`).join('')}</div>`:''}</div>`};
+const pie=()=>`<p><small>${t('fuente')}</small> <a href="${PDF}" target="_blank" rel="noopener">${t('pdf')}</a></p>`;
+const cuerpo=raw=>{const b=key(raw),e=ENT[N(raw)]||ENT[N(b)]||{},s=res(raw)||res(b),f=faqs(raw);return `<p>${s?E(s):t('nores')}</p>${RS[b]?.p?`<p><small>${t('par')}</small></p>`:''}<p>${src(e.u,e.p)}</p><h3 class="fh">${t('faq')}${f.length?` (${f.length})`:''}</h3>${f.length?f.map(x=>qa(x,b)).join('')+pie():`<p>${t('nofaq')}</p>`}`};
 const res=n=>RS[n.toLowerCase()]?.[L?'va':'es'];
 const costs=o=>`${tr(o[0])===o[0]?E(o[0]):E(tr(o[0]))+` <small lang="en">${E(o[0])}</small>`} <b>${o[1]?'+'+o[1]+' '+(o[2]?t('pm'):t('pt')):''}</b>${o[3]?`<ul>${o[3].map(x=>`<li>${costs(x)}</li>`).join('')}</ul>`:''}`;
 const lst=(k,a)=>a.length?`<section><h3>${t(k)}</h3><ul>${a.map(o=>`<li>${costs(o)}</li>`).join('')}</ul></section>`:'';
@@ -101,18 +109,21 @@ unidad:u=>{const a=D.armies.find(a=>a.id===u.a);return `<p><a href="#ejercito-${
  <div class="two"><section><h3>${t('sr')}</h3><div class="chips">${u.sr.map(r=>`<button type="button" data-e="${E(r)}">${E(tr(r))}</button>`).join('')}</div></section>${lst('eq',u.eq)}${lst('op',u.op)}${lst('cm',u.cm)}${lst('mo',u.mo)}
  ${u.lo.length?`<section><h3>${t('lo')}</h3><ul>${u.lo.map(l=>`<li>${E(lore(l))}</li>`).join('')}</ul></section>`:''}${u.comps.length?`<section><h3>${t('comps')}</h3><ul>${u.comps.map(l=>`<li>${E(look(l.replace(/-/g,' '))?.[L]||pretty(l))}</li>`).join('')}</ul></section>`:''}</div><p style="margin-top:24px">${src(u.u,u.pg)}</p>`},
 lista:(k,rows)=>`<h2>${t(k)}</h2><div class="list" id="ls">${rows.slice(0,shown).map(r=>eRow(...r)).join('')}</div>${rows.length>shown?`<button type="button" class="btn" id="mas">${t('mas')} (${rows.length-shown})</button>`:''}`,
-reglas:()=>{const w=D.reglas.filter(r=>look(r[0])||res(r[0])).sort((a,b)=>!!res(b[0])-!!res(a[0])||tr(a[0]).localeCompare(tr(b[0]))),o=D.reglas.filter(r=>!w.includes(r));return V.lista('reglas',[...w,...o].map(r=>[r[0],r[1],res(r[0])]))},
+reglas:()=>{const w=D.reglas.filter(r=>look(r[0])||res(r[0])||faqs(r[0]).length).sort((a,b)=>!!res(b[0])-!!res(a[0])||tr(a[0]).localeCompare(tr(b[0]))),o=D.reglas.filter(r=>!w.includes(r));return V.lista('reglas',[...w,...o].map(r=>[r[0],r[1],res(r[0])]))},
 armas:()=>V.lista('armas',[...D.armas].sort((a,b)=>!!look(b[0])-!!look(a[0])||tr(a[0]).localeCompare(tr(b[0]))).map(r=>[r[0],r[1]])),
 hechizos:()=>`<h2>${t('hechizos')}</h2><div class="two">${D.spells.map(([l,s])=>`<section><h3>${E(lore(l))}</h3><div class="list">${s.map(x=>eRow(x[0],x[1]==='signature'?t('firma'):x[1])).join('')}</div></section>`).join('')}</div>`,
 objetos:()=>{const ty=[...new Set(D.items.map(i=>i[2]))];return V.lista('objetos',D.items.filter(i=>!V.t||i[2]===V.t).map(i=>[i[0],i[1]+' '+t('pt')])).replace('</h2>',`</h2><div class="flt"><select id="tipo" aria-label="${t('tipos')}"><option value="">${t('tipos')}</option>${ty.map(x=>`<option value="${x}"${x===V.t?' selected':''}>${E(IT[x]?.[L]||pretty(x))}</option>`).join('')}</select></div>`)},
 mesa:()=>{const M=MESA[L],n=[1,2,3,4,5,6,7,8,9,10],hit=(a,d)=>a>2*d?2:a>d?3:d>2*a?5:4,wo=(s,r)=>r>=s+6?0:Math.min(6,Math.max(2,4+r-s));
  const g=(tit,f,ax)=>`<section><h3>${tit}</h3><div class="scroll"><table class="grid"><thead><tr><th>${ax}</th>${n.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${n.map(a=>`<tr><th>${a}</th>${n.map(b=>{const x=f(a,b);return `<td class="h${x}">${x?x+'+':'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`;
  return `<h2>${T.nav[1][1][L]}</h2><div class="two">${g(M.ha,hit,M.hx)}${g(M.he,wo,M.wx)}${M.s.map(([h,l])=>`<section><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('')}</div><p>${M.f} <a href="https://tow.whfb.app/quick-reference" target="_blank" rel="noopener">tow.whfb.app</a></p>`},
+regla:k=>{const e=ENT[Object.keys(ENT).find(x=>slug(x)===k)];if(!e)return V.reglas();return `<h2>${E(tr(e.n))}</h2><p class="en" lang="en">${E(e.n)}</p>${cuerpo(e.n)}`},
+faq:()=>`<h2>${t('faq')}</h2>${pie()}${[...new Set(FQ.map(f=>f.s))].map(s=>`<h3 class="fh">${t(s)}</h3>${FQ.filter(f=>f.s===s).map(f=>qa(f)).join('')}`).join('')}`,
 busca:q=>{const w=N(q).split(/\s+/).filter(Boolean),ok=x=>w.every(p=>x.includes(p)),out=[];
  const b=(k,h,n)=>{if(n)out.push(`<h3>${t(k)} <small>${n}</small></h3><div class="list">${h}</div>`)};
  const top=(a,f)=>a.filter(x=>ok(x.ix)).slice(0,40).map(f).join('');const cnt=a=>a.filter(x=>ok(x.ix)).length;
  b('unidades',top(D.units,u=>`<a class="row" href="#${u.id}"><span><b>${nom(u.n)}</b><small>${t(u.c)}${u.r?' · Renegade':''}</small></span><span class="pt">${E(tr(D.armies.find(a=>a.id===u.a).n))}</span></a>`),cnt(D.units));
  for(const k of['reglas','armas','hechizos','objetos']){const a=cur[k];b(k,top(a,x=>eRow(x.n,x.r==='signature'?t('firma'):x.r,res(x.n))),cnt(a))}
+ {const a=FQ.filter(f=>ok(f.ix));b('faq',a.slice(0,30).map(f=>qa(f)).join(''),a.length)}
  return `<h2>«${E(q)}»</h2>`+(out.join('')||`<p>${t('nada')}</p>`)}
 };
 const MESA=[
@@ -142,21 +153,20 @@ const draw=()=>{const h=location.hash.slice(1)||'inicio',q=$('q').value.trim();d
  $('nav').innerHTML=T.nav.map(([k,n])=>`<a href="#${k}"${!q&&(h===k||k==='inicio'&&/^(ejercito|u)-/.test(h))?' aria-current="page"':''}>${n[L]}</a>`).join('');
  $('ft').innerHTML=FT[L]+D.fecha.split('-').reverse().join('/')+'.</p>';
  const u=D.units.find(u=>u.id===h);
- $('v').innerHTML=q.length>1?V.busca(q):u?V.unidad(u):h.startsWith('ejercito-')?V.ejercito(h.slice(9)):(['mesa','reglas','armas','hechizos','objetos'].includes(h)?V[h]:V.inicio)()};
-const pop=raw=>{const b=raw.replace(/\s*\(.*\)/,''),e=ENT[N(raw)]||ENT[N(b)]||{},s=res(raw)||res(b);
- $('d').innerHTML=`<h2 id="dt">${E(tr(raw))}</h2><p class="en" lang="en">${E(raw)}</p><p>${s?E(s):t('nores')}</p><p>${src(e.u,e.p)}</p><button type="button" class="btn" id="dx">${t('cerrar')}</button>`;$('d').showModal()};
+ $('v').innerHTML=q.length>1?V.busca(q):u?V.unidad(u):h.startsWith('ejercito-')?V.ejercito(h.slice(9)):h.startsWith('regla-')?V.regla(h.slice(6)):(['mesa','reglas','armas','hechizos','objetos','faq'].includes(h)?V[h]:V.inicio)()};
+const pop=raw=>{const e=ENT[N(raw)]||ENT[N(key(raw))];$('d').innerHTML=`<h2 id="dt">${E(tr(raw))}</h2><p class="en" lang="en">${E(raw)}</p>${cuerpo(raw)}<p class="chips">${e?`<a href="#regla-${slug(e.n)}">${t('ficha')}</a>`:''}<button type="button" class="btn" id="dx">${t('cerrar')}</button></p>`;$('d').showModal();$('d').scrollTop=0};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)return pop(b.dataset.e);if(e.target.id==='dx'||e.target===$('d'))$('d').close();if(e.target.id==='mas'){shown+=200;draw()}
  if(e.target.closest('a[href^="#"]')&&$('q').value){$('q').value='';if(e.target.closest('a').hash===location.hash)draw()}
  if(/^l-/.test(e.target.id)){L=+(e.target.id==='l-va');try{localStorage.tow_lang=L?'va':'es'}catch{}if(D)draw()}});
 document.addEventListener('change',e=>{if(e.target.id==='comp'){V.c=e.target.value;draw()}if(e.target.id==='tipo'){V.t=e.target.value;shown=80;draw()}});
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>D&&draw(),120)});
-addEventListener('hashchange',()=>{shown=80;$('q').value='';if(D)draw();scrollTo(0,0)});
+addEventListener('hashchange',()=>{$('d').close();shown=80;$('q').value='';if(D)draw();scrollTo(0,0)});
 window.claude?.hot?.snapshot(()=>({q:$('q').value}));
 addEventListener('claude:export',e=>{const k=location.hash.slice(1);if(D&&['reglas','armas','objetos'].includes(k))e.detail.setRows('#ls',cur[k].map(x=>({English:x.n,Castellano:tr(x.n,0),Valencià:tr(x.n,1),Ref:x.r})))});
 // hueste de la cabecera
 {let s='';const sh=['#6d0e1d','#560815','#3d040d'];for(let r=0;r<3;r++){const y=78+r*26;for(let i=-1;i<62-r*10;i++){const w=1200/(60-r*10),x=i*w+(r%2)*w/2,a=(i*7+r*5)%5-2,k=1+r*.25;s+=`<path d="M${x+w/2} ${y+20}L${x+w/2+a} ${y-46*k}" stroke="${sh[r]}" stroke-width="${2*k}"/><path d="M${x+w/2+a-3*k} ${y-44*k}l${3*k} ${-13*k}l${3*k} ${13*k}z" fill="${r==1?'#e9c9c4':sh[r]}"/><path d="M${x+1} 150V${y+16*k}q${w/2-1} ${-20*k} ${w-2} 0V150z" fill="${sh[r]}"/>`}
  for(const b of r==1?[180,610,1010]:r==0?[390,830]:[]){const z=r?1.15:.8;s+=`<g transform="translate(${b} ${y+14}) scale(${z})"><path d="M0 20V-92" stroke="#2a0208" stroke-width="4"/><path d="M-4 -88h62q-6 24 0 52l-14-7-14 9-14-9-20 7z" fill="#f4bd2f"/><path d="M6 -88q-4 24 0 50M21 -88q-4 24 0 50M36 -88q-4 24 0 48M50 -88q-5 24-1 48" stroke="#8f1629" stroke-width="6" fill="none"/></g>`}}$('host').innerHTML=s}
-Promise.all(['datos','glosario','resumenes'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([d,g,r])=>{D=d[0];G=g[0];RS=Object.fromEntries(r.map(x=>[x.n,x]));
+Promise.all(['datos','glosario','resumenes','faq'].map(f=>fetch(f+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([d,g,r,q])=>{D=d[0];G=g[0];FQ=q;for(const f of FQ)f.ix=N([...f.es,...f.va,...f.r,...f.r.map(x=>tr(x,0)),...f.r.map(x=>tr(x,1))].join(' '));RS=Object.fromEntries(r.map(x=>[x.n,x]));
  const c={};for(const u of D.units){let i='u-'+slug(D.armies.find(a=>a.id===u.a).n)+'-'+slug(u.n)+(u.r?'-renegade':'');c[i]=(c[i]||0)+1;u.id=c[i]>1?i+'-'+c[i]:i;u.ix=idx(u.n)}
  const m=(k,a,f)=>{cur[k]=a.map(x=>{const o=f(x);o.ix=idx(o.n);ENT[N(o.n)]??=o;return o})};
  m('reglas',D.reglas,x=>({n:x[0],r:x[1],p:x[1],u:x[2]}));m('armas',D.armas,x=>({n:x[0],r:x[1],p:x[1],u:x[2]}));m('hechizos',D.spells.flatMap(s=>s[1]),x=>({n:x[0],r:x[1],p:x[2],u:x[3]}));m('objetos',D.items,x=>({n:x[0],r:x[1]+' pts',p:x[5],u:x[6]}));
